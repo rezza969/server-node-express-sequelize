@@ -4,7 +4,7 @@ const index = async (req, res) => {
     const data = await Student.findAll()
     if(data?.length > 0){
         return res.json({
-            message: 'Student fetch success!',
+            message: 'siswa pengambilan berhasil!',
             data: data
         })
     }
@@ -23,7 +23,7 @@ const store = async (req, res) => {
             major: major
         })
         return res.json({
-            message: 'Student created successfully',
+            message: 'siswa berhasil ditambahkan!',
             data: data
         })
     }catch(e){
@@ -39,12 +39,12 @@ const detail = async (req, res) => {
     const data = await Student.findByPk(idParams)
     if(!data){
         return res.status(404).json({
-            message: 'Student not found',
+            message: 'siswa tidak ditemukan',
             data: data
         })
     }
     res.status(200).json({
-        message: 'Student fetch success',
+        message: 'siswa detail pengambilan berhasil!',
         data: data
     })
 }
@@ -55,13 +55,13 @@ const update = async (req, res) => {
     const data = await Student.update(dataTable, {where: {id: idParams}})
     if(data === 0){
         return res.status(404).json({
-            message: 'Student not found',
+            message: 'siswa tidak ditemukan',
             data: data
         })
     }
     const dataUpdated = await Student.findByPk(idParams)
     res.status(200).json({
-        message: 'Student updated successfully',
+        message: 'siswa detail pengambilan berhasil!',
         data: dataUpdated
     })
 }
@@ -71,12 +71,12 @@ const destroy = async (req, res) => {
     const data = await Student.destroy({where: {id: idParams}})
     if(data === 0){
         return res.status(404).json({
-            message: 'Student not found',
+            message: 'siswa tidak ditemukan',
             data: data
         })
     }
     res.status(200).json({
-        message: 'Student deleted successfully',
+        message: 'siswa berhasil dihapus!',
         data: data
     })
 }
